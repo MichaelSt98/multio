@@ -49,6 +49,10 @@ elseif(CMAKE_Fortran_COMPILER_ID MATCHES "PGI|NVHPC")
   set(linelength_flags    "-Mfree -Mextend")
   set(nofma_flags         "")
 
+elseif(CMAKE_Fortran_COMPILER_ID MATCHES "LLVMFlang")
+  set(autopromote_flags   "-fdefault-real-8 -fdefault-double-8")
+  set(convert_flags       "-fconvert=big-endian")
+
 elseif(CMAKE_Fortran_COMPILER_ID MATCHES "Flang")
   set(autopromote_flags   "-fdefault-real-8")
   set(fpe_flags           "-ffp-exception-behavior=strict")
